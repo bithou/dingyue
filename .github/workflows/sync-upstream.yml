@@ -26,5 +26,16 @@ jobs:
             echo 'Already up to date.'
             exit 0
           fi
-          git merge --no-edit upstream/master
+          git merge --no-edit -X theirs upstream/master || true
+          git ls-files -u | cut -f2 | sort -u | while IFS= read -r f; do
+            if git cat-file -e "upstream/master:$f" 2>/dev/null; then
+              git checkout "upstream/master" -- "$f"
+            else
+              git rm -f -- "$f" || true
+            fi
+          done
+          git add -A
+          git checkout ORIG_HEAD -- .github/workflows 2>/dev/null || true
+          git add -A
+          git commit --no-edit || true
           git push origin master
