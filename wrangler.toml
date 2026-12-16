@@ -1,15 +1,18 @@
-name = "subscription-manager"
+name = "dingyue"
 main = "src/index.js"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
 [env.production]
-name = "subscription-manager"
+name = "dingyue"
 
 [env.staging]
 name = "subscription-manager-staging"
 
-# KV 命名空间配置（默认模板不预设固定 ID，运行 npm run setup 自动生成）
+# KV 命名空间配置（沿用现有 dingyue Worker 的命名空间，保留现有数据）
+[[kv_namespaces]]
+binding = "SUBSCRIPTIONS_KV"
+id = "cd5e60d294d04a4588c9bd1dfdb7e012"
 
 # 静态资源：托管 public/ 目录下的 JS/CSS/HTML 给浏览器
 # 使用方式：浏览器访问 /js/lib/api-client.js 等同于 public/js/lib/api-client.js
@@ -18,9 +21,9 @@ name = "subscription-manager-staging"
 directory = "./public"
 binding = "ASSETS"
 
-# 定时任务配置 - 每小时检查一次（UTC）
+# 定时任务配置 - 每分钟检查一次（UTC）
 [triggers]
-crons = ["0 * * * *"]
+crons = ["* * * * *"]
 
 # 环境变量（可选，也可以在 Cloudflare Dashboard 中设置）
 [vars]
