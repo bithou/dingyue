@@ -21,9 +21,9 @@ id = "cd5e60d294d04a4588c9bd1dfdb7e012"
 directory = "./public"
 binding = "ASSETS"
 
-# 定时任务配置 - 每分钟检查一次（UTC）
+# 定时任务配置 - 每小时检查一次（UTC）
 [triggers]
-crons = ["* * * * *"]
+crons = ["0 * * * *"]
 
 # 环境变量（可选，也可以在 Cloudflare Dashboard 中设置）
 [vars]
