@@ -162,14 +162,14 @@
       }
     }
 
-    const savedTheme = safeGetStorage('themeMode') || 'system';
+    const savedTheme = safeGetStorage('themeMode') || 'dark';
     applyTheme(savedTheme);
 
     if (window.matchMedia) {
       const mql = window.matchMedia('(prefers-color-scheme: dark)');
       if (typeof mql.addEventListener === 'function') {
         mql.addEventListener('change', () => {
-          const currentMode = safeGetStorage('themeMode') || 'system';
+          const currentMode = safeGetStorage('themeMode') || 'dark';
           if (currentMode === 'system') {
             applyTheme('system');
           }
