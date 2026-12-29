@@ -319,12 +319,15 @@
       .responsive-table tbody { display: block; width: 100%; }
       /* 紧凑双列卡片：名称/操作占整行，类型·金额·到期·提醒·状态两两并排，卡片高度减半 */
       .responsive-table tr {
-        display: grid; grid-template-columns: 1fr 1fr; width: 100%;
+        display: grid; grid-template-columns: repeat(6, 1fr); width: 100%;
         margin-bottom: 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.75rem;
         box-shadow: 0 1px 3px rgba(0,0,0,0.06); overflow: hidden; background: #fff;
       }
       .responsive-table td { display: block; width: auto; min-width: 0; padding: 0.45rem 0.75rem; border-bottom: 1px solid #f3f4f6; box-sizing: border-box; }
       .responsive-table td[data-label="名称"], .responsive-table td[data-label="操作"] { grid-column: 1 / -1; }
+      .responsive-table td[data-label="类型"], .responsive-table td[data-label="到期"] { grid-column: span 3; }
+      /* 金额·提醒·状态一行三列，省空间 */
+      .responsive-table td[data-label="金额"], .responsive-table td[data-label="提醒"], .responsive-table td[data-label="状态"] { grid-column: span 2; padding-left: 0.6rem; padding-right: 0.4rem; }
       .responsive-table td[data-label="操作"] { border-bottom: none; padding-top: 0.6rem; padding-bottom: 0.65rem; }
       .responsive-table td:before { content: attr(data-label); display: block; font-weight: 600; font-size: 0.68rem; line-height: 1.3; letter-spacing: 0.04em; text-align: left; color: #9ca3af; white-space: nowrap; margin-bottom: 0.1rem; }
       .responsive-table td > * { min-width: 0; }
@@ -333,14 +336,17 @@
       .filter-bar > div:first-child { grid-column: 1 / -1; min-width: 0 !important; }
       .filter-bar select { padding-left: 0.4rem; padding-right: 0.2rem; font-size: 0.82rem !important; }
       .filter-actions { justify-content: space-between; width: 100%; }
-      /* 名称行做卡片标题：不显示「名称」标签，字大加粗带底色 */
-      .responsive-table td[data-label="名称"] { background: #eef2ff; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+      /* 名称行做卡片标题：深色底+白字大标题，醒目好找 */
+      .responsive-table td[data-label="名称"] { background: linear-gradient(135deg, #4338ca, #6366f1); padding-top: 0.65rem; padding-bottom: 0.65rem; border-bottom: none; }
       .responsive-table td[data-label="名称"]:before { display: none; }
-      .responsive-table td[data-label="名称"] .td-content-wrapper { font-size: 1rem; font-weight: 700; color: #1f2937; }
+      .responsive-table td[data-label="名称"] .td-content-wrapper { font-size: 1.15rem; font-weight: 800; color: #fff; letter-spacing: 0.01em; }
+      .responsive-table td[data-label="名称"] .hover-text { color: #fff !important; font-size: 1.15rem; }
+      .responsive-table td[data-label="名称"] .notes-text,
+      .responsive-table td[data-label="名称"] .text-xs { color: rgba(255,255,255,0.82) !important; font-weight: 400; }
       html.dark .responsive-table tr { background: var(--dark-bg-secondary); border-color: var(--dark-border); }
       html.dark .responsive-table td { border-bottom-color: var(--dark-border); }
-      html.dark .responsive-table td[data-label="名称"] { background: rgba(67, 56, 202, 0.28); }
-      html.dark .responsive-table td[data-label="名称"] .td-content-wrapper { color: #f9fafb; }
+      html.dark .responsive-table td[data-label="名称"] { background: linear-gradient(135deg, #3730a3, #4f46e5); }
+      html.dark .responsive-table td[data-label="名称"] .td-content-wrapper { color: #fff; }
       /* 长备注在手机上最多显示2行，超出省略，避免把卡片撑得参差不齐；点备注可看全文 */
       .notes-container, .hover-container { max-width: 100%; text-align: left; }
       .hover-text { white-space: normal; overflow: visible; text-overflow: clip; word-break: break-word; }
