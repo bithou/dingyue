@@ -22,6 +22,13 @@
     .stat-card { background: #fff; border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s; }
     .stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
     html.dark .stat-card { background: var(--dark-bg-secondary); }
+      @media (max-width: 767px) {
+      html, body { overflow-x: hidden; }
+      body { -webkit-text-size-adjust: 100%; }
+      input, select, textarea { font-size: 16px !important; }
+      .max-w-7xl { padding-left: 0.75rem; padding-right: 0.75rem; }
+      img, table { max-width: 100%; }
+    }
   </style>
 </head>
 <body class="bg-gray-100 min-h-screen">

@@ -36,6 +36,13 @@
     html.dark .login-box .text-gray-600,
     html.dark .login-box .text-gray-700 { color: #cbd5e1; }
     html.dark .login-box .text-yellow-700 { color: #fcd34d; }
+      @media (max-width: 767px) {
+      html, body { overflow-x: hidden; }
+      body { -webkit-text-size-adjust: 100%; }
+      input, select, textarea { font-size: 16px !important; }
+      .max-w-7xl { padding-left: 0.75rem; padding-right: 0.75rem; }
+      img, table { max-width: 100%; }
+    }
   </style>
 </head>
 <body class="login-container flex items-center justify-center px-4">

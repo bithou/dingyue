@@ -74,6 +74,13 @@
     /* 暗黑模式骨架屏 */
     html.dark .loading-skeleton { background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%); }
     @keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}
+      @media (max-width: 767px) {
+      html, body { overflow-x: hidden; }
+      body { -webkit-text-size-adjust: 100%; }
+      input, select, textarea { font-size: 16px !important; }
+      .max-w-7xl { padding-left: 0.75rem; padding-right: 0.75rem; }
+      img, table { max-width: 100%; }
+    }
   </style>
 </head>
 <body class="bg-gray-100 min-h-screen">

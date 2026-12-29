@@ -308,22 +308,56 @@
     }
 
     @media (max-width: 767px) {
-      .table-container { overflow: hidden; }
+      html, body { overflow-x: hidden; }
+      body { -webkit-text-size-adjust: 100%; }
+      /* iOS 输入框字号小于16px会自动放大页面，统一抬到16px防跳版 */
+      input, select, textarea { font-size: 16px !important; }
+      .max-w-7xl { padding-left: 0.75rem; padding-right: 0.75rem; padding-top: 1rem; padding-bottom: 1.5rem; }
+      .table-container { overflow: visible; box-shadow: none; background: transparent; }
+      .table-container > .overflow-x-auto { overflow: visible; }
       .responsive-table thead { display: none; }
-      .responsive-table tbody, .responsive-table tr, .responsive-table td { display: block; width: 100%; }
-      .responsive-table tr { margin-bottom: 1.5rem; border: 1px solid #ddd; border-radius: 0.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); overflow: hidden; }
-      .responsive-table td { display: flex; justify-content: flex-start; align-items: center; padding: 0.75rem 1rem; border-bottom: 1px solid #eee; }
-      .responsive-table td:last-of-type { border-bottom: none; }
-      .responsive-table td:before { content: attr(data-label); font-weight: 600; text-align: left; padding-right: 1rem; color: #374151; white-space: nowrap; }
-      .action-buttons-wrapper { justify-content: flex-start; }
-
-      .notes-container, .hover-container {
-        max-width: 180px; /* Adjust for new layout */
-        text-align: right;
+      .responsive-table tbody { display: block; width: 100%; }
+      /* 紧凑双列卡片：名称/操作占整行，类型·金额·到期·提醒·状态两两并排，卡片高度减半 */
+      .responsive-table tr {
+        display: grid; grid-template-columns: 1fr 1fr; width: 100%;
+        margin-bottom: 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.75rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06); overflow: hidden; background: #fff;
       }
-      .td-content-wrapper .notes-text {
-        text-align: right;
+      .responsive-table td { display: block; width: auto; min-width: 0; padding: 0.45rem 0.75rem; border-bottom: 1px solid #f3f4f6; box-sizing: border-box; }
+      .responsive-table td[data-label="名称"], .responsive-table td[data-label="操作"] { grid-column: 1 / -1; }
+      .responsive-table td[data-label="操作"] { border-bottom: none; padding-top: 0.6rem; padding-bottom: 0.65rem; }
+      .responsive-table td:before { content: attr(data-label); display: block; font-weight: 600; font-size: 0.68rem; line-height: 1.3; letter-spacing: 0.04em; text-align: left; color: #9ca3af; white-space: nowrap; margin-bottom: 0.1rem; }
+      .responsive-table td > * { min-width: 0; }
+      /* 筛选栏紧凑：搜索整行，三个下拉并排一行 */
+      .filter-bar { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 0.5rem !important; }
+      .filter-bar > div:first-child { grid-column: 1 / -1; min-width: 0 !important; }
+      .filter-bar select { padding-left: 0.4rem; padding-right: 0.2rem; font-size: 0.82rem !important; }
+      .filter-actions { justify-content: space-between; width: 100%; }
+      /* 名称行做卡片标题：不显示「名称」标签，字大加粗带底色 */
+      .responsive-table td[data-label="名称"] { background: #eef2ff; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+      .responsive-table td[data-label="名称"]:before { display: none; }
+      .responsive-table td[data-label="名称"] .td-content-wrapper { font-size: 1rem; font-weight: 700; color: #1f2937; }
+      html.dark .responsive-table tr { background: var(--dark-bg-secondary); border-color: var(--dark-border); }
+      html.dark .responsive-table td { border-bottom-color: var(--dark-border); }
+      html.dark .responsive-table td[data-label="名称"] { background: rgba(67, 56, 202, 0.28); }
+      html.dark .responsive-table td[data-label="名称"] .td-content-wrapper { color: #f9fafb; }
+      /* 长备注在手机上最多显示2行，超出省略，避免把卡片撑得参差不齐；点备注可看全文 */
+      .notes-container, .hover-container { max-width: 100%; text-align: left; }
+      .hover-text { white-space: normal; overflow: visible; text-overflow: clip; word-break: break-word; }
+      .notes-container { margin-top: 0.25rem; }
+      .notes-text, .responsive-table td[data-label="名称"] .text-xs {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        overflow: hidden; text-overflow: ellipsis; white-space: normal;
+        word-break: break-word; line-height: 1.45; text-align: left;
       }
+      /* 操作按钮整齐排成4列，手指好点 */
+      .action-buttons-wrapper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; min-width: 0; width: 100%; }
+      .action-buttons-wrapper button { padding: 0.45rem 0.1rem; font-size: 0.8rem; text-align: center; white-space: nowrap; }
+      /* 弹窗与提示贴合小屏 */
+      #subscriptionModal > div { margin: 0.75rem; }
+      #subscriptionForm { padding: 1rem; }
+      #toast-container { left: 12px; right: 12px; max-width: none; }
+      .custom-date-picker { min-width: 0; }
      }
     @media (max-width: 767px) {
       #systemTimeDisplay {
@@ -441,7 +475,7 @@
         <p class="text-sm text-gray-500 mt-1">使用搜索与分类快速定位订阅，开启农历显示可同步查看农历日期</p>
       </div>
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 w-full">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:flex-1 lg:max-w-2xl">
+        <div class="filter-bar flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:flex-1 lg:max-w-2xl">
           <div class="relative flex-1 lg:max-w-md" style="min-width: 200px;">
             <input type="text" id="searchKeyword" placeholder="搜索名称、类型或备注..." class="w-full pl-10 pr-8 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm">
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
@@ -474,7 +508,7 @@
           </div>
 
         </div>
-        <div class="flex items-center space-x-3 lg:space-x-4">
+        <div class="filter-actions flex items-center space-x-3 lg:space-x-4">
         <label class="lunar-toggle">
           <input type="checkbox" id="listShowLunar" class="form-checkbox h-4 w-4 text-indigo-600 flex-shrink-0">
           <span class="text-gray-700">显示农历</span>
